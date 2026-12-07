@@ -4,7 +4,7 @@ import java.awt.Rectangle;
 import java.awt.Shape;
 import java.awt.image.BufferedImage;
 
-public class Selection {
+public class Selection implements OverlayItem {
   protected Rectangle selBounds;
   protected Shape selection;
   protected Shape orgSelection;
@@ -18,8 +18,12 @@ public class Selection {
     this.canvas = canvas;
     this.changeManager = changeManager;
 
-    canvas.drawSelectionBorder(selection);
     canvas.setClip(selection);
+  }
+
+  @Override
+  public void draw() {
+    canvas.drawSelectionDoneBorder(selection);
   }
 
 }

@@ -5,8 +5,6 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Shape;
 import java.awt.Stroke;
-import java.awt.geom.AffineTransform;
-import java.awt.geom.Path2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferedImage;
 
@@ -29,17 +27,25 @@ public class Canvas {
     return canvas;
   }
 
-  public void setClip(Shape clip) {
+  public void resetClip() {
     g.setClip(null);
+  }
+
+  public void setClip(Shape clip) {
     g.setClip(clip);
+  }
+
+  public Shape getClip() {
+    return g.getClip();
   }
 
   public void addToClip(Shape clip) {
-    g.setClip(clip);
+    g.clip(clip);
   }
 
+
   public boolean insideClip(int x, int y) {
-    Shape clip = g.getClip();
+    Shape clip = getClip();
     if (clip != null) {
       return clip.contains(x, y);
     }
@@ -89,6 +95,16 @@ public class Canvas {
     g.drawLine(startX, startY, endX, endY);
   }
 
+  public void drawShape(Shape shape, Stroke brush, Color color, Shape clip) {
+    Shape currClip = getClip();
+    resetClip();
+    g.setClip(clip);
+    g.setStroke(brush);
+    g.setColor(color);
+    g.draw(shape);
+    setClip(currClip);
+  }
+
   public void drawShape(Shape shape, Stroke brush, Color color) {
     g.setStroke(brush);
     g.setColor(color);
@@ -108,7 +124,6 @@ public class Canvas {
     Stroke dashed = new BasicStroke(0.5f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_BEVEL, 0, new float[]{9}, 0);
     g.setStroke(dashed);
     drawShape(selection, Color.GRAY);
-    System.out.println("drawing border");
   }
 
   public void drawSelectionBorder(int startX, int startY, int endX, int endY) {
@@ -116,6 +131,12 @@ public class Canvas {
     drawDashedLine(endX, startY, endX, endY, 5, 0.5f, Color.GRAY);
     drawDashedLine(startX, endY, endX, endY, 5, 0.5f, Color.GRAY);
     drawDashedLine(startX, endY, startX, startY, 5, 0.5f, Color.GRAY);
+  }
+
+  public void drawSelectionDoneBorder(Shape selection) {
+    Stroke line = new BasicStroke(3.0f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_BEVEL, 0);
+    g.setStroke(line);
+    drawShape(selection, Color.GRAY);
   }
 
   public void drawSelectionDoneBorder(Rectangle2D selection) {

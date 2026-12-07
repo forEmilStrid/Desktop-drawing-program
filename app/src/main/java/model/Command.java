@@ -1,11 +1,9 @@
 package model;
 
-import java.awt.image.BufferedImage;
-
 public interface Command {
-  void execute(Canvas canvas);
+  void draw(Canvas canvas);
 
-  public default boolean shouldStack() {
-    return true;
+  public default boolean ignoresRedraw() {
+    return false;
   }
 }

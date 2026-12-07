@@ -17,10 +17,12 @@ public class CanvasPanel extends JPanel {
 
   private Canvas canvas;
   private ChangeManager changeManager;
+  private OverlayManager overlayManager;
 
-  public CanvasPanel(Canvas canvas, ChangeManager changeManager) {
+  public CanvasPanel(Canvas canvas, ChangeManager changeManager, OverlayManager overlayManager) {
     this.canvas = canvas;
     this.changeManager = changeManager;
+    this.overlayManager = overlayManager;
 
     setFocusable(true);
     setBackground(Color.BLACK);
@@ -36,13 +38,13 @@ public class CanvasPanel extends JPanel {
           switch (arg0.getKeyCode()) {
             case KeyEvent.VK_Z: 
               changeManager.undo();
+              overlayManager.redrawItems();
               repaint();
-              System.out.println(changeManager);
               break;
             case KeyEvent.VK_Y: 
               changeManager.redo();
+              overlayManager.redrawItems();
               repaint();
-              System.out.println(changeManager);
               break;
           }
         }

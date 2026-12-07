@@ -4,6 +4,7 @@ import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Graphics2D;
+import java.awt.Shape;
 import java.awt.geom.GeneralPath;
 import java.awt.geom.Path2D;
 import java.awt.image.BufferedImage;
@@ -17,8 +18,8 @@ public abstract class DrawTool extends CanvasTool {
   protected BasicStroke brush;
   protected Color color;
 
-  public DrawTool(Canvas canvas, ChangeManager changeManager, JPanel canvasPanel) {
-    super(canvas, changeManager, canvasPanel);
+  public DrawTool(Canvas canvas, ChangeManager changeManager, OverlayManager overlayManager, JPanel canvasPanel) {
+    super(canvas, changeManager, overlayManager, canvasPanel);
   }
   
   @Override
@@ -31,6 +32,7 @@ public abstract class DrawTool extends CanvasTool {
     currChange.moveTo(lastX, lastY);
     currChange.lineTo(x, y);
     changeManager.redraw();
+    overlayManager.redrawItems();
     canvas.drawShape(currChange, brush, color);
   }
 
@@ -39,7 +41,8 @@ public abstract class DrawTool extends CanvasTool {
     if (!PathUtils.isEmpty(currChange)) {
       currChange.moveTo(lastX, lastY);
       currChange.lineTo(x, y);
-      changeManager.addNewChange(new DrawCommand(currChange, color, new BasicStroke(
+      Shape currClip = canvas.getClip();
+      changeManager.addNewChange(new DrawCommand(currChange, color, currClip, new BasicStroke(
         brush.getLineWidth(), 
         brush.getEndCap(), 
         brush.getLineJoin(), 

@@ -1,6 +1,7 @@
 package model;
 
 import java.awt.Color;
+import java.awt.Point;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseWheelEvent;
@@ -8,11 +9,15 @@ import java.awt.event.MouseWheelEvent;
 import javax.swing.JPanel;
 
 public class ToolController extends MouseAdapter {
+
+  private static final double CLICK_DISTANCE = 3.0;
+
   private Tool tool;
   private int lastX;
   private int lastY;
   private JPanel panel;
-  private boolean mouseDown = false;
+  private boolean dragging = false;
+  private Point pressedPoint;
 
   public ToolController(Tool startingTool, JPanel panel) {
     this.panel = panel;
@@ -61,6 +66,7 @@ public class ToolController extends MouseAdapter {
   public void mousePressed(MouseEvent e) {
     int x = e.getX();
     int y = e.getY();
+    pressedPoint = e.getPoint();
     tool.onMousePress(x, y, lastX, lastY);
     update(x, y);
   }
@@ -69,9 +75,9 @@ public class ToolController extends MouseAdapter {
   public void mouseDragged(MouseEvent e) {
     int x = e.getX();
     int y = e.getY();
-    if (!mouseDown) {
+    if (!dragging) {
       tool.onMouseBeginDragg(x, y, lastX, lastY);
-      mouseDown = true;
+      dragging = true;
     }
     else {
       tool.onMouseDragged(x, y, lastX, lastY);
@@ -107,8 +113,11 @@ public class ToolController extends MouseAdapter {
   public void mouseReleased(MouseEvent e) {
     int x = e.getX();
     int y = e.getY();
-    tool.onMouseReleased(x, y, lastX, lastY);
-    mouseDown = false;
+    if (pressedPoint != null && pressedPoint.distance(e.getPoint()) >= CLICK_DISTANCE) {
+      tool.onMouseReleased(x, y, lastX, lastY);
+    }
+    dragging = false;
+    pressedPoint = null;
     update(x, y);
   }
 

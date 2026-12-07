@@ -12,14 +12,18 @@ import javax.swing.JPanel;
 
 public abstract class SelectionTool extends CanvasTool {
 
-  private ToolController toolController;
-
   protected int startX;
   protected int startY;
   
-  public SelectionTool(Canvas canvas, ChangeManager changeManager, JPanel canvasPanel, ToolController toolController) {
-    super(canvas, changeManager, canvasPanel);
-    this.toolController = toolController;
+  public SelectionTool(Canvas canvas, ChangeManager changeManager, OverlayManager overlayManager, JPanel canvasPanel) {
+    super(canvas, changeManager, overlayManager, canvasPanel);
+  }
+
+  private void resetSelection() {
+    canvas.resetClip();
+    overlayManager.clear();
+    changeManager.redraw();
+    overlayManager.redrawItems();
   }
 
   @Override
@@ -33,8 +37,10 @@ public abstract class SelectionTool extends CanvasTool {
     Shape sel = getShape(recX, recY, dx, dy);
 
     if (!sel.getBounds().isEmpty()) {
-      changeManager.addNewChange(new SelectionCommand(sel));
-      new Selection(canvas, changeManager, sel);
+      overlayManager.clear();
+      overlayManager.addItem(new Selection(canvas, changeManager, sel));
+      changeManager.redraw();
+      overlayManager.redrawItems();
     }
   }
 
@@ -42,6 +48,10 @@ public abstract class SelectionTool extends CanvasTool {
   public void onMouseBeginDragg(int x, int y, int lastX, int lastY) {
     startX = x;
     startY = y;
+
+    if (!canvas.insideClip(x, y) && canvasPanel.contains(x, y)) {
+      resetSelection();
+    }
   }
 
   @Override
@@ -52,9 +62,8 @@ public abstract class SelectionTool extends CanvasTool {
 
   @Override
   public void onMouseClicked(int x, int y, int lastX, int lastY) {
-    if (!canvas.insideClip(x, y)) {
-      System.out.println("not inside clip");
-      changeManager.redraw();
+    if (!canvas.insideClip(x, y) && canvasPanel.contains(x, y)) {
+      resetSelection();
     }
   }
 

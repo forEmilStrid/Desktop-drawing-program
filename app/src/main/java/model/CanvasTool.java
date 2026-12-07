@@ -8,11 +8,13 @@ public class CanvasTool implements Tool {
   protected Canvas canvas;
   protected ChangeManager changeManager;
   protected JPanel canvasPanel;
+  protected OverlayManager overlayManager;
 
-  public CanvasTool(Canvas canvas, ChangeManager changeManager, JPanel canvasPanel) {
+  public CanvasTool(Canvas canvas, ChangeManager changeManager, OverlayManager overlayManager, JPanel canvasPanel) {
     this.canvas = canvas;
     this.changeManager = changeManager;
     this.canvasPanel = canvasPanel;
+    this.overlayManager = overlayManager;
   }
 
 }

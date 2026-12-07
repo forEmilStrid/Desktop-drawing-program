@@ -25,6 +25,7 @@ import com.formdev.flatlaf.FlatDarkLaf; // or FlatLightLaf
 import de.lars.colorpicker.ColorPicker;
 import model.Canvas;
 import model.ChangeManager;
+import model.OverlayManager;
 import model.PenTool;
 import model.Tool;
 import model.ToolController;
@@ -52,10 +53,11 @@ public class Window {
 
     Canvas canvas = new Canvas(width, height);
 
+    OverlayManager overlayManager = new OverlayManager(canvas);
     ChangeManager changeManager = new ChangeManager(canvas, 10, 10);
-    JPanel canvasPanel = new CanvasPanel(canvas, changeManager);
-    ToolController toolController = new ToolController(new PenTool(canvas, changeManager, canvasPanel), canvasPanel);
-    ToolFactory toolFactory = new ToolFactory(canvas, changeManager, canvasPanel, toolController);
+    JPanel canvasPanel = new CanvasPanel(canvas, changeManager, overlayManager);
+    ToolController toolController = new ToolController(new PenTool(canvas, changeManager, overlayManager, canvasPanel), canvasPanel);
+    ToolFactory toolFactory = new ToolFactory(canvas, changeManager, canvasPanel, overlayManager);
     JColorChooser colorPicker = new JColorChooser(Color.BLACK);
     JSlider thicknesSlider = new ThicknessSlider(5, 100, 50);
 

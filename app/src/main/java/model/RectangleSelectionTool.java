@@ -11,8 +11,8 @@ import javax.swing.JPanel;
 
 public class RectangleSelectionTool extends SelectionTool {
 
-  public RectangleSelectionTool(Canvas canvas, ChangeManager changeManager, JPanel canvasPanel, ToolController toolController) {
-    super(canvas, changeManager, canvasPanel, toolController);
+  public RectangleSelectionTool(Canvas canvas, ChangeManager changeManager, OverlayManager overlayManager, JPanel canvasPanel) {
+    super(canvas, changeManager, overlayManager, canvasPanel);
   }
 
   @Override
