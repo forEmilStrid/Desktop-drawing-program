@@ -26,15 +26,19 @@ public abstract class SelectionTool extends CanvasTool {
     overlayManager.redrawItems();
   }
 
-  @Override
-  public void onMouseReleased(int x, int y, int lastX, int lastY) {
-    changeManager.redraw();
-
+  private Shape getSelection(int x, int y) {
     float recX = Math.min(startX, x);
     float recY = Math.min(startY, y);
     float dx = (float) Math.abs(startX - x);
     float dy = (float) Math.abs(startY - y);
-    Shape sel = getShape(recX, recY, dx, dy);
+    return getShape(recX, recY, dx, dy);
+  }
+
+  @Override
+  public void onMouseReleased(int x, int y, int lastX, int lastY) {
+    changeManager.redraw();
+
+    Shape sel = getSelection(x, y);
 
     if (!sel.getBounds().isEmpty()) {
       overlayManager.clear();
@@ -57,7 +61,7 @@ public abstract class SelectionTool extends CanvasTool {
   @Override
   public void onMouseDragged(int x, int y, int lastX, int lastY) {
     changeManager.redraw();
-    drawSelectionShape(x, y);
+    canvas.drawSelectionBorder(getSelection(x, y));
   }
 
   @Override
@@ -77,6 +81,5 @@ public abstract class SelectionTool extends CanvasTool {
     canvasPanel.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
   }
 
-  protected abstract void drawSelectionShape(int x, int y);
   protected abstract Shape getShape(float recX, float recY, float dx, float dy);
 }

@@ -27,7 +27,6 @@ public class OverlayManager {
   }
 
   public void redrawItems() {
-    System.out.println("redrawig" + overlayItems);
     Shape clip = canvas.getClip();
     canvas.resetClip();
     for (OverlayItem item : overlayItems.reversed()) {

@@ -64,6 +64,9 @@ public class ToolFactory {
       case "recSelector": {
         return new RectangleSelectionTool(canvas, changeManager, overlayManager, canvasPanel);
       }
+      case "cylSelector": {
+        return new CylinderSelectionTool(canvas, changeManager, overlayManager, canvasPanel);
+      }
       default: return new PenTool(canvas, changeManager, overlayManager, canvasPanel);
     }
   }

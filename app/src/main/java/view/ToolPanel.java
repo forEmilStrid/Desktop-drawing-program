@@ -24,6 +24,7 @@ public class ToolPanel extends JPanel {
     Tool pen = toolFactory.createTool("pen", thicknesSlider.getValue() / 10, Color.BLACK);
     Tool eraser = toolFactory.createTool("eraser", thicknesSlider.getValue() / 10);
     Tool recSelector = toolFactory.createTool("recSelector");
+    Tool cylSelector = toolFactory.createTool("cylSelector");
     Icon penIcon = ViewUtils.iconFromPath("pen.png");
     Icon eraserIcon = ViewUtils.iconFromPath("sud.png");
     Icon recSelectIcon = ViewUtils.iconFromPath("sel.png");
@@ -45,10 +46,14 @@ public class ToolPanel extends JPanel {
       toolController.setTool(recSelector);
     });
     recSelectionButton.setIcon(recSelectIcon);
+    var cylSelectionButton = new ToolButton(() -> {
+      toolController.setTool(cylSelector);
+    });
 
     addBtn(penButton);
     addBtn(eraserButton);
     addBtn(recSelectionButton);
+    addBtn(cylSelectionButton);
   }
 
   public void addBtn(JButton btn) {

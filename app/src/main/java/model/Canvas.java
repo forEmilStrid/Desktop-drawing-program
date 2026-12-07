@@ -146,5 +146,4 @@ public class Canvas {
     drawLine((int) selection.getMinX(), (int) selection.getMaxY(), (int) selection.getMinX(), (int) selection.getMinY(), 1.0f, Color.GRAY);
   }
 
-
 }

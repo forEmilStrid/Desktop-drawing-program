@@ -16,11 +16,6 @@ public class RectangleSelectionTool extends SelectionTool {
   }
 
   @Override
-  protected void drawSelectionShape(int x, int y) {
-    canvas.drawSelectionBorder(startX, startY, x, y);
-  }
-
-  @Override
   protected Shape getShape(float recX, float recY, float dx, float dy) {
     return new Rectangle2D.Float(recX, recY, dx, dy);
   }
