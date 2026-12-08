@@ -8,16 +8,10 @@ import java.awt.event.MouseWheelEvent;
 
 import javax.swing.JPanel;
 
-public class ToolController extends MouseAdapter {
-
-  private static final double CLICK_DISTANCE = 3.0;
+public class ToolController extends CanvasMouseAdapter {
 
   private Tool tool;
-  private int lastX;
-  private int lastY;
   private JPanel panel;
-  private boolean dragging = false;
-  private Point pressedPoint;
 
   public ToolController(Tool startingTool, JPanel panel) {
     this.panel = panel;
@@ -48,84 +42,53 @@ public class ToolController extends MouseAdapter {
     return ((HasThickness) tool).getThickness();
   }
 
-  private void update(int x, int y) {
-    lastX = x;
-    lastY = y;
+  @Override
+  protected void updateAction(int x, int y, int lastX, int lastY) {
     panel.repaint();
   }
 
   @Override
-  public void mouseClicked(MouseEvent e) {
-    int x = e.getX();
-    int y = e.getY();
-    tool.onMouseClicked(x, y, lastX, lastY);
-    update(x, y);
+  protected void onMouseBeginDragg(int x, int y, int lastX, int lastY) {
+    tool.onMouseBeginDragg(x, y, lastX, lastY);
+  }
+  
+  @Override
+  protected void onMouseDragged(int x, int y, int lastX, int lastY) {
+    tool.onMouseDragged(x, y, lastX, lastY);
   }
 
   @Override
-  public void mousePressed(MouseEvent e) {
-    int x = e.getX();
-    int y = e.getY();
-    pressedPoint = e.getPoint();
-    tool.onMousePress(x, y, lastX, lastY);
-    update(x, y);
-  }
-
-  @Override
-  public void mouseDragged(MouseEvent e) {
-    int x = e.getX();
-    int y = e.getY();
-    if (!dragging) {
-      tool.onMouseBeginDragg(x, y, lastX, lastY);
-      dragging = true;
-    }
-    else {
-      tool.onMouseDragged(x, y, lastX, lastY);
-    }
-    update(x, y);
-  }
-
-  @Override
-  public void mouseEntered(MouseEvent e) {
-    int x = e.getX();
-    int y = e.getY();
+  protected void onMouseEntered(int x, int y, int lastX, int lastY) {
     tool.onMouseEntered(x, y, lastX, lastY);
-    update(x, y);
   }
 
   @Override
-  public void mouseExited(MouseEvent e) {
-    int x = e.getX();
-    int y = e.getY();
+  protected void onMouseExited(int x, int y, int lastX, int lastY) {
     tool.onMouseExited(x, y, lastX, lastY);
-    update(x, y);
   }
 
   @Override
-  public void mouseMoved(MouseEvent e) {
-    int x = e.getX();
-    int y = e.getY();
+  protected void onMouseMoved(int x, int y, int lastX, int lastY) {
     tool.onMouseMoved(x, y, lastX, lastY);
-    update(x, y);
   }
 
   @Override
-  public void mouseReleased(MouseEvent e) {
-    int x = e.getX();
-    int y = e.getY();
-    if (pressedPoint != null && pressedPoint.distance(e.getPoint()) >= CLICK_DISTANCE) {
-      tool.onMouseReleased(x, y, lastX, lastY);
-    }
-    dragging = false;
-    pressedPoint = null;
-    update(x, y);
+  protected void onMousePressed(int x, int y, int lastX, int lastY) {
+    tool.onMousePressed(x, y, lastX, lastY);
   }
 
   @Override
-  public void mouseWheelMoved(MouseWheelEvent e) {
-    int x = e.getX();
-    int y = e.getY();
+  protected void onMouseClicked(int x, int y, int lastX, int lastY) {
+    tool.onMouseClicked(x, y, lastX, lastY);
+  }
+
+  @Override
+  protected void onMouseReleased(int x, int y, int lastX, int lastY) {
+    tool.onMouseReleased(x, y, lastX, lastY);
+  }
+
+  @Override
+  protected void onMouseWheelMoved(int x, int y, int lastX, int lastY) {
     tool.onMouseWheelMoved(x, y, lastX, lastY);
-    update(x, y);
   }
 }

@@ -3,7 +3,7 @@ package model;
 import java.awt.Color;
 
 public interface Tool {
-  default void onMousePress(int x, int y, int lastX, int lastY) {};
+  default void onMousePressed(int x, int y, int lastX, int lastY) {};
   default void onMouseReleased(int x, int y, int lastX, int lastY) {};
   default void onMouseClicked(int x, int y, int lastX, int lastY) {};
   default void onMouseEntered(int x, int y, int lastX, int lastY) {};
